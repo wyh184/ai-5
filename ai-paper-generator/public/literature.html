@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI论文生成助手 - 文献库</title>
+    <link rel="stylesheet" href="/src/styles/main.css?v=20251128">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳到主内容</a>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AI论文生成助手</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="workspace.html">工作台</a></li>
+                        <li><a href="literature.html" class="active">文献库</a></li>
+                        <li><a href="analysis.html">文献分析</a></li>
+                        <li><a href="settings.html">设置</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main" role="main" id="main-content" aria-labelledby="literature-title">
+        <section id="literature" class="section literature-section">
+            <div class="container">
+                <h2 class="sticky-top" id="literature-title">文献库</h2>
+                <div class="literature-content">
+                    <!-- 文献库头部 -->
+                    <div class="literature-header">
+                        <h3>我的文献库</h3>
+                    </div>
+                    <div class="literature-actions">
+                        <button class="btn btn-primary" id="upload-literature">上传文献</button>
+                        <button class="btn btn-secondary" id="refresh-literature">刷新</button>
+                    </div>
+                    
+                    <!-- 文献搜索区域 -->
+                    <div class="literature-search">
+                        <input type="text" placeholder="搜索文献..." class="search-input" id="literature-search-input">
+                        <button class="btn btn-search" id="search-literature">搜索</button>
+                        <div class="search-filters">
+                            <select id="literature-category">
+                                <option value="">全部分类</option>
+                                <option value="期刊论文">期刊论文</option>
+                                <option value="学位论文">学位论文</option>
+                                <option value="会议论文">会议论文</option>
+                                <option value="书籍">书籍</option>
+                                <option value="报告">报告</option>
+                            </select>
+                            <select id="literature-year">
+                                <option value="">全部年份</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- 文献列表 -->
+                    <div class="literature-list">
+                        <div class="literature-empty">
+                            <p>暂无更多文献</p>
+                            <p>点击"上传文献"按钮添加新文献</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 文献上传模态框 -->
+                    <div class="modal" id="upload-modal" style="display: none;">
+                        <div class="modal-backdrop"></div>
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>上传文献</h3>
+                                <button class="modal-close sticky-top" id="close-upload-modal">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="upload-area">
+                                    <div class="upload-icon">📄</div>
+                                    <h4>拖拽文件到此处或点击选择文件</h4>
+                                    <p>支持PDF、Word、TXT、LaTeX等格式</p>
+                                    
+                                    <button class="btn btn-primary" id="select-file-btn">选择文件</button>
+                                </div>
+                                <div class="uploaded-files-preview" id="uploaded-files-preview"></div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" id="cancel-upload-btn">取消</button>
+                                <button class="btn btn-primary" id="confirm-upload-btn" style="display: none;">上传</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 AI论文生成助手. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/src/scripts/literature.js?v=202511291"></script>
+</body>
+</html>

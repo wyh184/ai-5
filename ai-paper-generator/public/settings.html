@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI论文生成助手 - 设置</title>
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AI论文生成助手</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="workspace.html">工作台</a></li>
+                        <li><a href="literature.html">文献库</a></li>
+                        <li><a href="analysis.html">文献分析</a></li>
+                        <li><a href="settings.html" class="active">设置</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="settings" class="section settings-section">
+            <div class="container">
+                <h2>设置</h2>
+                <div class="settings-content">
+                    <div class="settings-layout">
+                        <!-- 左侧：设置菜单 -->
+                        <div class="settings-menu">
+                            <ul>
+                                <li class="menu-item active" data-setting="api-keys">API密钥</li>
+                                <li class="menu-item" data-setting="system">系统设置</li>
+                                <li class="menu-item" data-setting="preferences">用户偏好</li>
+                                <li class="menu-item" data-setting="data">数据管理</li>
+                                <li class="menu-item" data-setting="about">关于</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 右侧：设置内容 -->
+                        <div class="settings-panel">
+                            <!-- API密钥设置 -->
+                            <div class="setting-content active" id="setting-api-keys">
+                                <h3>API配置</h3>
+                                <div class="api-key-section">
+                                    <div class="key-input-group">
+                                        <label for="api-base-url">后端API基础URL</label>
+                                        <div class="input-with-toggle">
+                                            <input type="text" id="api-base-url" placeholder="例如：http://localhost:3001" class="key-input">
+                                        </div>
+                                        <p class="setting-description">配置后端API服务的基础URL，留空则使用当前域名和端口</p>
+                                    </div>
+                                    <div class="setting-actions">
+                                        <button class="btn btn-primary" id="save-api-config">保存配置</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 系统设置 -->
+                            <div class="setting-content" id="setting-system">
+                                <h3>系统设置</h3>
+                                <div class="system-settings">
+                                    <div class="setting-item">
+                                        <label for="auto-save">自动保存</label>
+                                        <div class="setting-control">
+                                            <input type="checkbox" id="auto-save" checked>
+                                            <span class="setting-description">自动保存论文草稿和设置</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="auto-update">自动检查更新</label>
+                                        <div class="setting-control">
+                                            <input type="checkbox" id="auto-update" checked>
+                                            <span class="setting-description">自动检查并提示系统更新</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="language">语言</label>
+                                        <div class="setting-control">
+                                            <select id="language" class="select-field">
+                                                <option value="zh-CN">简体中文</option>
+                                                <option value="en-US">English</option>
+                                            </select>
+                                            <span class="setting-description">系统界面语言</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="theme">主题</label>
+                                        <div class="setting-control">
+                                            <select id="theme" class="select-field">
+                                                <option value="light">浅色主题</option>
+                                                <option value="dark">深色主题</option>
+                                                <option value="auto">自动（跟随系统）</option>
+                                            </select>
+                                            <span class="setting-description">系统界面主题</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-actions">
+                                        <button class="btn btn-primary" id="save-system-settings">保存设置</button>
+                                        <button class="btn btn-secondary" id="reset-system-settings">恢复默认</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 用户偏好 -->
+                            <div class="setting-content" id="setting-preferences">
+                                <h3>用户偏好</h3>
+                                <div class="preferences-settings">
+                                    <div class="setting-item">
+                                        <label for="default-paper-type">默认论文类型</label>
+                                        <div class="setting-control">
+                                            <select id="default-paper-type" class="select-field">
+                                                <option value="research">研究论文</option>
+                                                <option value="review">综述论文</option>
+                                                <option value="thesis">学位论文</option>
+                                                <option value="conference">会议论文</option>
+                                            </select>
+                                            <span class="setting-description">新建论文时的默认类型</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="citation-style">引用格式</label>
+                                        <div class="setting-control">
+                                            <select id="citation-style" class="select-field">
+                                                <option value="apa">APA</option>
+                                                <option value="mla">MLA</option>
+                                                <option value="chicago">Chicago</option>
+                                                <option value="ieee">IEEE</option>
+                                            </select>
+                                            <span class="setting-description">文献引用的默认格式</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="font-size">编辑器字体大小</label>
+                                        <div class="setting-control">
+                                            <input type="range" id="font-size" min="12" max="24" value="16">
+                                            <span class="setting-value" id="font-size-value">16px</span>
+                                            <span class="setting-description">编辑器中文字的默认大小</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-actions">
+                                        <button class="btn btn-primary" id="save-preferences">保存偏好</button>
+                                        <button class="btn btn-secondary" id="reset-preferences">恢复默认</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 数据管理 -->
+                            <div class="setting-content" id="setting-data">
+                                <h3>数据管理</h3>
+                                <div class="data-management">
+                                    <div class="data-section">
+                                        <h4>本地数据</h4>
+                                        <div class="data-info">
+                                            <p>已保存论文：<span id="saved-papers-count">0</span></p>
+                                            <p>已存储文献：<span id="stored-literature-count">0</span></p>
+                                            <p>数据占用空间：<span id="data-storage-size">0 MB</span></p>
+                                        </div>
+                                    </div>
+                                    <div class="data-section">
+                                        <h4>数据操作</h4>
+                                        <div class="data-actions">
+                                            <button class="btn btn-secondary" id="export-data">导出数据</button>
+                                            <button class="btn btn-secondary" id="import-data">导入数据</button>
+                                            <button class="btn btn-danger" id="clear-all-data">清除所有数据</button>
+                                        </div>
+                                        <p class="data-warning">注意：清除所有数据将永久删除本地存储的所有论文和文献，不可恢复。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 关于 -->
+                            <div class="setting-content" id="setting-about">
+                                <h3>关于</h3>
+                                <div class="about-content">
+                                    <div class="about-info">
+                                        <h4>AI论文生成助手</h4>
+                                        <p>版本：1.0.0</p>
+                                        <p>构建日期：2025-01-01</p>
+                                        <p>开发者：AI Research Team</p>
+                                    </div>
+                                    <div class="about-description">
+                                        <p>AI论文生成助手是一个基于大语言模型的智能论文写作工具，帮助研究者快速生成、分析和管理学术论文。</p>
+                                    </div>
+                                    <div class="about-links">
+                                        <a href="#" class="about-link">用户手册</a>
+                                        <a href="#" class="about-link">隐私政策</a>
+                                        <a href="#" class="about-link">服务条款</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 AI论文生成助手. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/src/scripts/main.js"></script>
+</body>
+</html>

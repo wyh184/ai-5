@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI论文生成助手 - 文献分析</title>
+    <link rel="stylesheet" href="/src/styles/main.css?v=20251128">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AI论文生成助手</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="workspace.html">工作台</a></li>
+                        <li><a href="literature.html">文献库</a></li>
+                        <li><a href="analysis.html" class="active">文献分析</a></li>
+                        <li><a href="settings.html">设置</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="analysis" class="section analysis-section">
+            <div class="container">
+                <h2>文献分析</h2>
+                <div class="analysis-content">
+                    <div class="analysis-layout">
+                        
+                        
+                        <!-- 右侧：分析结果区域 -->
+                        <div class="analysis-results">
+                            <div class="choose-docs-container">
+                                <button class="btn choose-docs-btn" id="choose-docs">选择文献</button>
+                                <div class="selected-docs-panel" id="selected-docs-panel">
+                                    <div class="panel-header">
+                                        <div class="selected-count" id="selected-count">已选 0 篇</div>
+                                        <button class="btn btn-secondary btn-sm" id="clear-selected">清除选择</button>
+                                    </div>
+                                    <div class="selected-list" id="selected-list"></div>
+                                </div>
+                            </div>
+                            <!-- 分析进度显示 -->
+                            <div class="analysis-progress" id="analysis-progress" style="display: none;">
+                                <h3>分析进度</h3>
+                                <div class="progress-overall">
+                                    <div class="progress-label">整体进度：</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="overall-progress" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="progress-percentage" id="overall-percentage">0%</div>
+                                </div>
+                                <div class="progress-steps">
+                                    <div class="progress-step">
+                                        <div class="step-label">1. 基本信息提取</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="step1-progress" style="width: 0%;"></div>
+                                        </div>
+                                        <div class="progress-status" id="step1-status">未开始</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-label">2. 研究背景剖析</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="step2-progress" style="width: 0%;"></div>
+                                        </div>
+                                        <div class="progress-status" id="step2-status">未开始</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-label">3. 研究方法解析</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="step3-progress" style="width: 0%;"></div>
+                                        </div>
+                                        <div class="progress-status" id="step3-status">未开始</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-label">4. 综合报告生成</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="step4-progress" style="width: 0%;"></div>
+                                        </div>
+                                        <div class="progress-status" id="step4-status">未开始</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 分析结果查看 -->
+                            <div class="analysis-result-tabs">
+                                <div class="current-doc-info" id="current-doc-info">
+                                    <div class="current-doc-inner empty">
+                                        <div class="current-doc-title">未选择文献</div>
+                                        <div class="current-doc-meta"></div>
+                                    </div>
+                                </div>
+                                <div class="results-header">
+                                    <h3>分析结果</h3>
+                                    <div class="results-tabs">
+                                        <button class="tab-btn active" data-tab="basic-info">基本信息</button>
+                                        <button class="tab-btn" data-tab="research-background">研究背景</button>
+                                        <button class="tab-btn" data-tab="research-methods">研究方法</button>
+                                        <button class="tab-btn" data-tab="comprehensive-report">综合报告</button>
+                                    </div>
+                                </div>
+                                <div class="results-content">
+                                    <!-- 基本信息标签页 -->
+                                    <div class="tab-content active" id="tab-basic-info">
+                                        <div class="result-empty">
+                                            <p>请先上传文献进行分析</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 研究背景标签页 -->
+                                    <div class="tab-content" id="tab-research-background"></div>
+                                    
+                                    <!-- 研究方法标签页 -->
+                                    <div class="tab-content" id="tab-research-methods"></div>
+                                    
+                                    <!-- 综合报告标签页 -->
+                                    <div class="tab-content" id="tab-comprehensive-report"></div>
+                                </div>
+                                
+                                <!-- 报告操作按钮 -->
+                                <div class="report-actions" style="display: none;">
+                                    <button class="btn btn-primary" id="copy-report">复制报告</button>
+                                    <button class="btn btn-secondary" id="download-report">下载报告</button>
+                                    <button class="btn btn-secondary" id="export-report">导出报告</button>
+                                    <button class="btn btn-secondary" id="regenerate-report">重新生成</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 AI论文生成助手. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/src/scripts/main.js?v=20251128"></script>
+    <div class="modal" id="choose-docs-modal" style="display:none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>选择文献</h3>
+                <button class="modal-close" id="choose-docs-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="docs-list" id="docs-list"></div>
+                <div class="loading" id="choose-docs-loading" style="display:none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="choose-docs-cancel">取消</button>
+                <button class="btn btn-primary" id="choose-docs-confirm">确认选择</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自动摘要测试</title>
+  <link rel="stylesheet" href="/src/styles/main.css?v=20251128" />
+</head>
+<body>
+  <main class="main">
+    <section class="section">
+      <div class="container" style="max-width:900px;">
+        <h2>自动摘要测试</h2>
+        <div class="card">
+          <textarea id="fullText" rows="12" style="width:100%;" placeholder="粘贴文献全文..."></textarea>
+          <div class="core-controls">
+            <button class="btn btn-sm btn-primary" id="run">生成摘要</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><span>摘要结果</span></div>
+            <div class="card-content" id="result"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span>最新摘要审计日志</span></div>
+            <div class="card-content" id="logs" style="white-space:pre-wrap; font-family:monospace;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    async function refreshLogs(){
+      try{
+        const r = await fetch('/api/diagnostics');
+        const j = await r.json();
+        const list = (j.data && j.data.abstract) || [];
+        document.getElementById('logs').textContent = list.slice(-10).map(x=>JSON.stringify(x)).join('\n');
+      }catch(e){ document.getElementById('logs').textContent = '日志读取失败'; }
+    }
+    document.getElementById('run').addEventListener('click', async function(){
+      const fullText = document.getElementById('fullText').value.trim();
+      const resultEl = document.getElementById('result');
+      resultEl.textContent = '';
+      if(!fullText){ alert('请输入全文'); return; }
+      try{
+        const r = await fetch('/api/auto-abstract', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ fullText, operatorId: 'test-page' })});
+        if(!r.ok){ const e = await r.json().catch(()=>({})); throw new Error(e.message||('HTTP '+r.status)); }
+        const j = await r.json();
+        resultEl.textContent = (j.data && j.data.abstract) || '';
+      }catch(e){ resultEl.textContent = '自动摘要生成失败: '+e.message; }
+      refreshLogs();
+    });
+    refreshLogs();
+  </script>
+</body>
+</html>

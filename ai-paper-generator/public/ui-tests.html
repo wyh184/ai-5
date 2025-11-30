@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI交互测试</title>
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳到主内容</a>
+    <main id="main-content" role="main" class="main" aria-labelledby="test-title">
+        <section class="section">
+            <div class="container">
+                <h2 id="test-title">交互与可访问性测试</h2>
+                <div class="literature-list" aria-label="文献列表">
+                    <div class="literature-item" tabindex="0" role="button">测试项 1</div>
+                    <div class="literature-item" tabindex="0" role="button">测试项 2</div>
+                    <div class="literature-item" tabindex="0" role="button">测试项 3</div>
+                </div>
+                <div style="margin-top: 16px;">
+                    <input id="search" type="text" placeholder="搜索..." aria-label="搜索">
+                    <button id="search-btn" class="btn btn-primary">搜索</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/src/scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加测试文献</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>添加测试文献</h1>
+        <button class="button" onclick="addTestLiterature()">添加"模拟测试"相关文献</button>
+        <button class="button" onclick="showCitations()">查看当前文献库</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // 添加测试文献
+        function addTestLiterature() {
+            // 获取现有文献
+            const citations = JSON.parse(localStorage.getItem('citations') || '[]');
+            
+            // 添加测试文献
+            const testLiterature = {
+                id: citations.length + 1,
+                authors: ['测试作者1', '测试作者2'],
+                year: '2023',
+                title: '模拟测试在人工智能领域的应用研究',
+                journal: '测试期刊',
+                volume: '10',
+                issue: '2',
+                pages: '100-110',
+                doi: '10.1234/test.2023.10.2.100'
+            };
+            
+            citations.push(testLiterature);
+            localStorage.setItem('citations', JSON.stringify(citations));
+            
+            document.getElementById('result').innerHTML = 
+                '<p class="result">测试文献添加成功！</p>';
+        }
+        
+        // 显示当前文献库
+        function showCitations() {
+            const citations = JSON.parse(localStorage.getItem('citations') || '[]');
+            const result = document.getElementById('result');
+            
+            if (citations.length === 0) {
+                result.innerHTML = '<p class="result">文献库为空</p>';
+                return;
+            }
+            
+            let html = '<p class="result">当前文献库包含 ' + citations.length + ' 篇文献：</p>';
+            html += '<ul>';
+            citations.forEach(citation => {
+                html += `<li>${citation.title}</li>`;
+            });
+            html += '</ul>';
+            
+            result.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

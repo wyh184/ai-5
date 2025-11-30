@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI论文生成助手 - 工作台</title>
+    <link rel="stylesheet" href="/src/styles/main.css?v=20251128">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AI论文生成助手</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="workspace.html" class="active">工作台</a></li>
+                        <li><a href="literature.html">文献库</a></li>
+                        <li><a href="analysis.html">文献分析</a></li>
+                        <li><a href="settings.html">设置</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="workspace" class="section workspace-section">
+            <div class="container">
+                <h2>论文生成工作台</h2>
+                <div class="workspace-content">
+                    <!-- 论文生成设置区域 -->
+                    <div class="paper-generation-settings card">
+                        <h3>论文生成设置</h3>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="paper-profession">专业选择 *</label>
+                                <select id="paper-profession" required>
+                                    <option value="">请选择专业</option>
+                                    <option value="无">无</option>
+                                    <option value="计算机科学">计算机科学</option>
+                                    <option value="医学">医学</option>
+                                    <option value="生物学">生物学</option>
+                                    <option value="化学">化学</option>
+                                    <option value="物理学">物理学</option>
+                                    <option value="经济学">经济学</option>
+                                    <option value="管理学">管理学</option>
+                                    <option value="教育学">教育学</option>
+                                    <option value="文学">文学</option>
+                                    <option value="历史学">历史学</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-item">
+                                <label for="paper-keywords">关键词</label>
+                                <div class="keyword-input-group">
+                                    <input type="text" id="paper-keywords" placeholder="输入论文关键词，多个关键词用逗号分隔" maxlength="50" aria-describedby="keywords-help">
+                                    <button class="btn btn-sm btn-primary" id="generate-topics" disabled>生成主题</button>
+                                    <button class="btn btn-sm btn-secondary" id="clear-workspace-data">清除数据</button>
+                                </div>
+                                <div class="generated-topics" id="generated-topics"></div>
+                            </div>
+                            
+                            <!-- 原位置不再显示写作模式与篇幅长度，迁移至工作区主容器 -->
+                        </div>
+                    </div>
+                    
+                    <div class="workspace-layout">
+                        <!-- 主区域：核心写作区域（合并重构） -->
+                        <div class="workspace-main card">
+                            <div class="compose-gate" aria-label="写作准备">
+                                <div class="setting-item">
+                                    <label for="writing-mode">写作模式 *</label>
+                                    <div class="mode-options">
+                                        <label class="mode-option">
+                                            <input type="radio" name="writing-mode" value="standard" checked>
+                                            <span class="mode-label">标准版</span>
+                                            <span class="mode-desc">适用于常识类创作，响应更快</span>
+                                        </label>
+                                        <label class="mode-option">
+                                            <input type="radio" name="writing-mode" value="academic">
+                                            <span class="mode-label">专业学术版</span>
+                                            <span class="mode-desc">适用于深度学术思考与创作，内容更精准专业</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="paper-length">篇幅长度 *</label>
+                                    <select id="paper-length" required>
+                                        <option value="short">短篇（约2000字）</option>
+                                        <option value="medium" selected>毕业/课程范文（约5000字）</option>
+                                        <option value="long">长篇（约10000字）</option>
+                                        <option value="custom">自定义</option>
+                                    </select>
+                                    <div class="custom-length" id="custom-length" style="display: none;">
+                                        <input type="number" placeholder="请输入字数" min="500" max="50000">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="recent-uploads card" id="recent-uploads">
+                                <h3>最近文献</h3>
+                                <div class="recent-uploads-list" id="recent-uploads-list" aria-live="polite"></div>
+                                <button class="more-btn" id="more-literature-btn">
+                                    <span>更多</span>
+                                    <span>▼</span>
+                                </button>
+                            </div>
+                            <div class="paper-editor">
+                                <div class="core-controls">
+                                    <button class="btn btn-sm btn-primary" id="generate-content" disabled>生成内容</button>
+                                    <button class="btn btn-sm btn-danger" id="stop-generation" style="margin-left:8px;">停止</button>
+                                </div>
+                                <div class="editor-header">
+                                    <input type="text" class="paper-title" placeholder="输入论文标题..." value="新建学术论文">
+                                    <div class="editor-actions">
+                                        <button class="btn btn-sm btn-secondary" id="save-paper">保存</button>
+                                        <button class="btn btn-sm btn-secondary" id="export-paper">导出</button>
+                                        <button class="btn btn-sm btn-secondary" id="paper-settings">设置</button>
+                                    </div>
+                                </div>
+                                <div class="editor-content">
+
+                                    <div class="editor-textarea-container">
+                                        <textarea class="editor-textarea" placeholder="开始写作...\n\n您可以使用AI功能生成大纲和内容，或直接在此输入。"></textarea>
+                                        <div class="word-count">字数: 0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 AI论文生成助手. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/src/scripts/main.js?v=20251128"></script>
+    <script src="/src/scripts/workspace.js?v=20251128"></script>
+    
+    <!-- 文献选择弹窗 -->
+    <div class="literature-modal" id="literature-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>选择参考文献</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="literature-search">
+                    <input type="text" id="literature-search-input" placeholder="搜索文献...">
+                    <button id="literature-search-btn">搜索</button>
+                </div>
+                <div class="literature-list" id="literature-list"></div>
+                <div class="pagination" id="literature-pagination"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">取消</button>
+                <button class="btn btn-primary" id="modal-confirm">确定</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>提示词仓库配置</title>
+  <link rel="stylesheet" href="/src/styles/main.css?v=20251128">
+</head>
+<body>
+  <main class="main">
+    <section class="section">
+      <div class="container">
+        <h2>提示词仓库配置</h2>
+        <div class="card" id="config-card" style="max-width:900px;margin:0 auto;">
+          <div class="setting-item">
+            <label>场景键</label>
+            <input type="text" id="scenario-key" value="button_generate_content" />
+          </div>
+          <div class="setting-item">
+            <label>身份背景模板</label>
+            <textarea id="identity-template" rows="4"></textarea>
+          </div>
+          <div class="setting-item">
+            <label>内容生成规范</label>
+            <textarea id="content-guidelines" rows="8"></textarea>
+          </div>
+          <div class="setting-item">
+            <label>专业映射</label>
+            <textarea id="profession-map" rows="6" placeholder='{"无":"通用","计算机科学":"计算机科学"}'></textarea>
+          </div>
+          <div class="core-controls">
+            <button class="btn btn-sm btn-primary" id="save-prompts">保存</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (async function(){
+      try {
+        const r = await fetch('/api/prompts');
+        const data = await r.json();
+        const keyEl = document.getElementById('scenario-key');
+        const idEl = document.getElementById('identity-template');
+        const cgEl = document.getElementById('content-guidelines');
+        const pmEl = document.getElementById('profession-map');
+        const key = keyEl.value;
+        const scenario = (data.scenarios||{})[key]||{};
+        idEl.value = scenario.identity_template||'';
+        cgEl.value = scenario.content_guidelines||'';
+        pmEl.value = JSON.stringify(data.profession_map||{}, null, 2);
+        document.getElementById('save-prompts').addEventListener('click', async function(){
+          const k = keyEl.value.trim();
+          const body = {
+            scenarios: { [k]: { identity_template: idEl.value, content_guidelines: cgEl.value } },
+            profession_map: JSON.parse(pmEl.value||'{}')
+          };
+          const resp = await fetch('/api/prompts', { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+          if (resp.ok) alert('保存成功'); else alert('保存失败');
+        });
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

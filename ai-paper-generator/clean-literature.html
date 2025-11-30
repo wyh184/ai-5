@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文献库清理工具</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        .button.danger {
+            background-color: #f44336;
+        }
+        .button.danger:hover {
+            background-color: #da190b;
+        }
+        .literature-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .literature-item.highlight {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>文献库清理工具</h1>
+        
+        <h2>1. 查看当前文献库</h2>
+        <button class="button" onclick="showCitations()">查看所有文献</button>
+        <button class="button" onclick="showTestCitations()">查看"模拟测试"相关文献</button>
+        <div id="citations-list"></div>
+        
+        <h2>2. 清理文献库</h2>
+        <button class="button danger" onclick="cleanTestCitations()">删除所有"模拟测试"相关文献</button>
+        <div id="result"></div>
+        
+        <h2>3. 验证清理结果</h2>
+        <button class="button" onclick="verifyCleanup()">验证清理结果</button>
+        <div id="verification"></div>
+    </div>
+
+    <script>
+        // 显示所有文献
+        function showCitations() {
+            const citations = JSON.parse(localStorage.getItem('citations') || '[]');
+            displayCitations(citations);
+        }
+
+        // 显示"模拟测试"相关文献
+        function showTestCitations() {
+            const citations = JSON.parse(localStorage.getItem('citations') || '[]');
+            const testCitations = citations.filter(citation => 
+                citation.title.includes('模拟测试') || 
+                citation.authors.some(author => author.includes('模拟测试')) ||
+                (citation.journal && citation.journal.includes('模拟测试'))
+            );
+            displayCitations(testCitations, true);
+        }
+
+        // 显示文献列表
+        function displayCitations(citations, highlight = false) {
+            const list = document.getElementById('citations-list');
+            if (citations.length === 0) {
+                list.innerHTML = '<p>暂无文献</p>';
+                return;
+            }
+            
+            let html = '<h3>文献列表 (' + citations.length + ' 篇)</h3>';
+            citations.forEach(citation => {
+                const isTestCitation = citation.title.includes('模拟测试') || 
+                                      citation.authors.some(author => author.includes('模拟测试')) ||
+                                      (citation.journal && citation.journal.includes('模拟测试'));
+                const className = highlight && isTestCitation ? 'literature-item highlight' : 'literature-item';
+                html += `
+                    <div class="${className}">
+                        <strong>${citation.title}</strong><br>
+                        作者: ${citation.authors.join(', ')}<br>
+                        期刊: ${citation.journal || '无'}<br>
+                        年份: ${citation.year}<br>
+                        ID: ${citation.id}
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        // 清理"模拟测试"相关文献
+        function cleanTestCitations() {
+            const citations = JSON.parse(localStorage.getItem('citations') || '[]');
+            const initialCount = citations.length;
+            
+            // 过滤掉"模拟测试"相关文献
+            const cleanedCitations = citations.filter(citation => 
+                !citation.title.includes('模拟测试') && 
+                !citation.authors.some(author => author.includes('模拟测试')) &&
+                !(citation.journal && citation.journal.includes('模拟测试'))
+            );
+            
+            // 保存清理后的文献库
+            localStorage.setItem('citations', JSON.stringify(cleanedCitations));
+            
+            // 更新ID
+            const updatedCitations = cleanedCitations.map((citation, index) => {
+                citation.id = index + 1;
+                return citation;
+            });
+            localStorage.setItem('citations', JSON.stringify(updatedCitations));
+            
+            const deletedCount = initialCount - updatedCitations.length;
+            document.getElementById('result').innerHTML = 
+                `<p class="result">清理完成！删除了 ${deletedCount} 篇"模拟测试"相关文献，剩余 ${updatedCitations.length} 篇文献。</p>`;
+            
+            // 更新显示
+            showCitations();
+        }
+
+        // 验证清理结果
+        function verifyCleanup() {
+            const citations = JSON.parse(localStorage.getItem('citations') || '[]');
+            const testCitations = citations.filter(citation => 
+                citation.title.includes('模拟测试') || 
+                citation.authors.some(author => author.includes('模拟测试')) ||
+                (citation.journal && citation.journal.includes('模拟测试'))
+            );
+            
+            const verification = document.getElementById('verification');
+            if (testCitations.length === 0) {
+                verification.innerHTML = '<p class="result">验证通过！文献库中已无"模拟测试"相关文献。</p>';
+            } else {
+                verification.innerHTML = `<p class="result" style="background-color: #f8d7da; color: #721c24; border-color: #f5c6cb;">验证失败！文献库中仍有 ${testCitations.length} 篇"模拟测试"相关文献。</p>`;
+            }
+        }
+
+        // 页面加载时显示所有文献
+        window.onload = showCitations;
+    </script>
+</body>
+</html>
